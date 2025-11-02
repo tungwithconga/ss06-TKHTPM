@@ -1,0 +1,21 @@
+@startuml
+title Sequence Diagram - Thêm sinh viên
+
+actor "Giáo viên" as GV
+participant "Hệ thống quản lý" as System
+database "Cơ sở dữ liệu" as DB
+
+GV -> System: Gửi yêu cầu thêm sinh viên
+activate System
+
+System -> GV: Hiển thị form nhập thông tin
+GV -> System: Nhập thông tin sinh viên (mã, tên, lớp)
+System -> DB: Lưu thông tin sinh viên mới
+activate DB
+DB --> System: Xác nhận lưu thành công
+deactivate DB
+
+System --> GV: Thông báo thêm sinh viên thành công
+deactivate System
+
+@enduml

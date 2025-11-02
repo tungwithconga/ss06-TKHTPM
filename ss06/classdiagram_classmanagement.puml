@@ -1,0 +1,31 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Student {
+  - studentId: String
+  - fullName: String
+  - email: String
+  + enrollClassroom(): void
+  + viewSubjects(): void
+}
+
+class Classroom {
+  - classId: String
+  - className: String
+  - year: int
+  + addStudent(): void
+  + assignSubject(): void
+}
+
+class Subject {
+  - subjectId: String
+  - subjectName: String
+  - credit: int
+  + assignToClassroom(): void
+}
+
+' Relationships with multiplicity
+Student "0..*" -- "0..*" Classroom : enrolls >
+Classroom "0..*" -- "0..*" Subject : teaches >
+
+@enduml
